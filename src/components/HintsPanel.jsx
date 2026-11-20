@@ -10,9 +10,9 @@ const BulbIcon = ({ large }) => (
 
 export default function HintsPanel({ hints, hintsLoaded, shownHints, onLoadHints, onNextHint }) {
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-3">
       {/* Header row */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-2">
         <h2 className="text-base font-semibold text-gray-700">Hints</h2>
         <button
           onClick={onLoadHints}
@@ -24,7 +24,7 @@ export default function HintsPanel({ hints, hintsLoaded, shownHints, onLoadHints
 
       {/* Content */}
       {!hintsLoaded ? (
-        <div className="flex flex-col items-center justify-center py-10 text-center gap-2">
+        <div className="flex flex-col items-center justify-center py-4 text-center gap-2">
           <BulbIcon large />
           <p className="text-gray-500 font-medium mt-2">Need help? Click "Load Hints" above</p>
           <p className="text-gray-400 text-sm">Progressive hints will guide you to the solution</p>

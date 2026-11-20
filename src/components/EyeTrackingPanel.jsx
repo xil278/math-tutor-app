@@ -18,22 +18,6 @@ export default function EyeTrackingPanel({ gazeData, isTracking, onToggleTrackin
         </button>
       </div>
 
-      {/* Gaze data */}
-      <div className="bg-gray-50 rounded-xl border border-gray-100 px-4 py-3 space-y-2 font-mono text-sm">
-        <div className="flex justify-between text-gray-600">
-          <span className="font-medium">Gaze X</span>
-          <span className={isTracking ? 'text-blue-600' : ''}>{gazeData.x.toFixed(3)}</span>
-        </div>
-        <div className="flex justify-between text-gray-600">
-          <span className="font-medium">Gaze Y</span>
-          <span className={isTracking ? 'text-blue-600' : ''}>{gazeData.y.toFixed(3)}</span>
-        </div>
-        <div className="flex justify-between text-gray-600">
-          <span className="font-medium">Pupil Position</span>
-          <span className={isTracking ? 'text-blue-600' : 'text-gray-400'}>{gazeData.pupil}</span>
-        </div>
-      </div>
-
       {/* Status indicator */}
       <div className="flex items-center gap-2">
         <span className={`w-2 h-2 rounded-full ${isTracking ? 'bg-green-400 animate-pulse' : 'bg-gray-300'}`} />

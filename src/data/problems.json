@@ -94,40 +94,54 @@
     ]
   },
   {
-    "id": "2.1a",
-    "topic": "Systems of Equations",
-    "difficulty": "Easy",
+    "id": "3.5b",
+    "topic": "Radical Equations",
+    "difficulty": "Medium",
     "phase": "free",
     "pairId": null,
     "hard": false,
-    "prompt": "UCSD offers two meal plans: Plan A costs y=x+1 and Plan B costs y=-x+5 (in some usage-based cost unit). Both lines are graphed. Solve algebraically for the intersection point and explain at what usage level the two plans cost the same.",
-    "image": "13_mealplan_l1.png",
+    "prompt": "Solve the equation: √(2x+3) = x, and find the value of x.",
     "answer": [
-      "(2,3)",
-      "x=2, y=3"
+      "x=3",
+      "3"
     ],
     "hints": [
-      "The two plans cost the same exactly where their graphs intersect — think about what that means algebraically.",
-      "Set the two cost expressions equal to each other: x + 1 = -x + 5.",
-      "Once you solve for x, plug it back into either equation to get y."
+      "To get rid of the square root, square both sides of the equation.",
+      "Squaring gives 2x + 3 = x². Move everything to one side and factor the quadratic.",
+      "Squaring can create extra solutions — substitute each candidate back into the original equation. Remember that a square root can never equal a negative number."
     ]
   },
   {
-    "id": "2.2a",
-    "topic": "Distance-Time Graphs",
-    "difficulty": "Easy",
+    "id": "2.5b",
+    "topic": "Systems of Equations (Investment)",
+    "difficulty": "Medium",
     "phase": "free",
     "pairId": null,
     "hard": false,
-    "prompt": "Student A walks from Sixth College toward the library; Student B walks from Geisel Library in the opposite direction. Both distance-time graphs are already drawn (below). Read the meeting time and distance directly off the graph, then verify algebraically.",
-    "image": "15_meet_l1.png",
+    "prompt": "Li invests a total of $10,000 in two accounts: one earning 4% annual interest and the other earning 7% (unequal amounts). After one year, the total interest earned is $580. Find how much was invested in each account.",
     "answer": [
-      "t=2, distance=30"
+      "$4,000 at 4%, $6,000 at 7%",
+      "$4000 at 4%, $6000 at 7%",
+      "4000 at 4%, 6000 at 7%",
+      "4,000 at 4%, 6,000 at 7%",
+      "$4,000 at 4% and $6,000 at 7%",
+      "4000 at 4% and 6000 at 7%",
+      "4000, 6000",
+      "$4000, $6000",
+      "$4,000, $6,000",
+      "4000 and 6000",
+      "$4,000 and $6,000",
+      "$6,000 at 7%, $4,000 at 4%",
+      "$6000 at 7%, $4000 at 4%",
+      "6000 at 7%, 4000 at 4%",
+      "6000 at 7% and 4000 at 4%",
+      "x=4000, y=6000",
+      "x=4,000, y=6,000"
     ],
     "hints": [
-      "Both lines are already drawn — you just need to find where they cross on the graph.",
-      "Set the two distance expressions equal to each other and solve for t.",
-      "Once you have t, substitute it back into either equation to check the distance."
+      "Let x be the amount invested at 4% and y the amount at 7%. One equation comes from the total amount invested.",
+      "The two equations are x + y = 10,000 and 0.04x + 0.07y = 580.",
+      "From the first equation, y = 10,000 − x. Substitute this into the interest equation and solve for x, then find y."
     ]
   },
   {

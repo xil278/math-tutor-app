@@ -131,11 +131,10 @@ export default function Scratchpad() {
   )
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-      <h2 className="text-base font-semibold text-gray-700 mb-4">Scratchpad / Sketch Canvas</h2>
-
-      {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-2 mb-3">
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-3">
+      {/* Title + toolbar */}
+      <div className="flex flex-wrap items-center gap-2 mb-2">
+        <h2 className="shrink-0 text-base font-semibold text-gray-700 mr-2">Scratchpad / Sketch Canvas</h2>
         {toolBtn('pen', 'Pen', <PenIcon />)}
         {toolBtn('eraser', 'Eraser', <EraserIcon />)}
 
@@ -168,7 +167,7 @@ export default function Scratchpad() {
       </div>
 
       {/* Canvas area */}
-      <div className="relative w-full h-72 rounded-xl overflow-hidden checkerboard border border-gray-200">
+      <div className="relative w-full h-[16vh] rounded-xl overflow-hidden checkerboard border border-gray-200">
         <canvas
           ref={canvasRef}
           className="absolute inset-0 w-full h-full cursor-crosshair"

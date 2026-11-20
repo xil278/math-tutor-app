@@ -10,10 +10,11 @@ import AnswerInput from './components/AnswerInput'
 import EyeTrackingPanel from './components/EyeTrackingPanel'
 import SetupScreen from './components/SetupScreen'
 import OnboardingScreen from './components/OnboardingScreen'
+import PreTaskCheck from './components/PreTaskCheck'
 import EndScreen from './components/EndScreen'
 import { getAssignment } from './utils/assignment'
 
-const PHASE_ORDER = ['pre', 'onboarding', 'exposure', 'free', 'post', 'end']
+const PHASE_ORDER = ['check', 'pre', 'onboarding', 'exposure', 'free', 'post', 'end']
 const PHASE_LABELS = { pre: 'Pre-test', exposure: 'Exposure', free: 'Free Choice', post: 'Post-test' }
 
 export default function App() {
@@ -43,7 +44,7 @@ export default function App() {
   const handleStartSession = ({ participantId, difficulty }) => {
     const assignment = getAssignment(participantId)
     setSession({ participantId, difficulty, assignment })
-    setPhase('pre')
+    setPhase('check')
     setPhaseIndex(0)
     resetProblemState()
   }
@@ -102,6 +103,10 @@ export default function App() {
     return <SetupScreen onStart={handleStartSession} />
   }
 
+  if (phase === 'check') {
+    return <PreTaskCheck participantId={session.participantId} onComplete={advancePhase} />
+  }
+
   if (phase === 'onboarding') {
     return <OnboardingScreen onContinue={advancePhase} />
   }
@@ -122,15 +127,14 @@ export default function App() {
     <div className="min-h-screen bg-gray-50 flex flex-col">
       <Header />
 
-      <main className="flex-1 max-w-7xl mx-auto w-full px-4 py-6">
-        <p className="text-xs text-gray-400 mb-3">
+      <main className="flex-1 max-w-7xl mx-auto w-full px-4 py-3">
+        <p className="text-xs text-gray-400 mb-2">
           Participant: <span className="font-medium text-gray-500">{session.participantId}</span>
-          {' · '}Difficulty: <span className="font-medium text-gray-500">{session.difficulty}</span>
         </p>
 
         <div className="flex gap-6 items-start">
           {/* Left column */}
-          <div className={`min-w-0 flex flex-col gap-5 ${showSidePanels ? 'flex-[2]' : 'flex-1'}`}>
+          <div className={`min-w-0 flex flex-col gap-3 ${showSidePanels ? 'flex-[2]' : 'flex-1'}`}>
             <ProblemNav
               problem={problem}
               phaseLabel={PHASE_LABELS[phase]}

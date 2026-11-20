@@ -20,10 +20,9 @@ export default function AnswerInput({ answers, onCorrect }) {
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-      <h2 className="text-base font-semibold text-gray-700 mb-4">Your Answer</h2>
-
-      <div className="flex gap-2">
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-3">
+      <div className="flex items-center gap-2">
+        <h2 className="shrink-0 text-base font-semibold text-gray-700 mr-1">Your Answer</h2>
         <input
           type="text"
           value={value}
