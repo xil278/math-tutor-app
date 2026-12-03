@@ -150,16 +150,6 @@ export default function App() {
 
             <Scratchpad key={`${phase}-${phaseIndex}`} />
 
-            {showSidePanels && (
-              <HintsPanel
-                hints={problem.hints}
-                hintsLoaded={hintsLoaded}
-                shownHints={shownHints}
-                onLoadHints={handleLoadHints}
-                onNextHint={handleNextHint}
-              />
-            )}
-
             <AnswerInput
               key={`answer-${phase}-${phaseIndex}`}
               answers={problem.answer}
@@ -168,12 +158,23 @@ export default function App() {
 
           {/* Right column */}
           {showSidePanels && (
-            <div className="flex-[1] min-w-0">
-              <EyeTrackingPanel
-                gazeData={gazeData}
-                isTracking={isTracking}
-                onToggleTracking={handleToggleTracking}
-              />
+            <div className="flex-[1] min-w-0 sticky top-6 flex flex-col gap-4 max-h-[calc(100vh-3rem)]">
+              <div className="shrink-0">
+                <EyeTrackingPanel
+                  gazeData={gazeData}
+                  isTracking={isTracking}
+                  onToggleTracking={handleToggleTracking}
+                />
+              </div>
+              <div className="min-h-0 overflow-y-auto rounded-2xl">
+                <HintsPanel
+                  hints={problem.hints}
+                  hintsLoaded={hintsLoaded}
+                  shownHints={shownHints}
+                  onLoadHints={handleLoadHints}
+                  onNextHint={handleNextHint}
+                />
+              </div>
             </div>
           )}
         </div>
